@@ -44,10 +44,12 @@ tokio = { version = "1.53", features = ["rt-multi-thread", "macros", "sync", "ti
 
 # Docker-gated container helpers for integration tests. The tests self-skip when
 # no Docker daemon is reachable, so the default `cargo test` never needs Docker.
-armature-testkit = { path = "../armature-testkit", features = ["containers"] }
+# Unpublished, so it comes from git. A path to a sibling checkout stops
+# Dependabot from reading this manifest. Cargo drops the entry on publish.
+armature-testkit = { git = "https://github.com/armature-framework/armature-testkit", branch = "develop", features = ["containers"] }
 # Used by the memcached increment integration test to spin a throwaway
 # `memcached` container (testcontainers-modules has no memcached module).
-testcontainers = "0.27.3"
+testcontainers = "0.29.2"
 
 # Explicit bench targets only: a stray file under benches/ should not silently
 # become a target.
